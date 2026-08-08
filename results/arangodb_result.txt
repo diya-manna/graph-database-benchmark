@@ -1,0 +1,7 @@
+ArangoDB Benchmark Results
+
+Query 1 Time: 0.26239538192749023 seconds
+Query 2 Time: 0.26143646240234375 seconds
+Query 3 Time: 0.26133060455322266 seconds
+
+Benchmark completed

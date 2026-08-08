@@ -1,0 +1,7 @@
+Memgraph Benchmark Results
+
+Query 1 Time: 0.17679810523986816 seconds
+Query 2 Time: 0.14801669120788574 seconds
+Query 3 Time: 0.25407910346984863 seconds
+
+Benchmark completed

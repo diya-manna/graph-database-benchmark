@@ -1,0 +1,7 @@
+Cognodb Benchmark Results
+
+Query 1 Time: 1.4602596759796143 seconds
+Query 2 Time: 0.55755615234375 seconds
+Query 3 Time: 0.44806742668151855 seconds
+
+Benchmark completed

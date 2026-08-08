@@ -1,0 +1,21 @@
+.env
+*.env
+.env.*
+*.env.*
+__pycache__/
+*.pyc
+.vscode/
+
+# Large benchmark datasets
+data/*.txt
+data/nodes.csv
+data/relationships.csv
+
+.env
+.env.*
+*.env
+benchmark/.env.*
+data/
+__pycache__/
+*.pyc
+.vscode/
