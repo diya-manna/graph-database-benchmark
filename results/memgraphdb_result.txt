@@ -1,7 +1,17 @@
-Memgraph Benchmark Results
+========================================
+       Memgraph Benchmark
+========================================
 
-Query 1 Time: 0.17679810523986816 seconds
-Query 2 Time: 0.14801669120788574 seconds
-Query 3 Time: 0.25407910346984863 seconds
+Connected Successfully!
 
-Benchmark completed
+Ingest Speed: 47794.16 records/sec
+Point Lookup: P50=148.635 ms P95=180.061 ms
+1-Hop Traversal: P50=148.798 ms P95=169.955 ms
+2-Hop Traversal: P50=149.930 ms P95=156.866 ms
+3-Hop Traversal: P50=150.446 ms P95=174.274 ms
+Aggregation: P50=156.847 ms P95=183.103 ms
+Mixed Read/Write: 6.74 QPS
+
+========================================
+      Memgraph Benchmark Complete
+========================================

@@ -1,7 +1,80 @@
-ArangoDB Benchmark Results
+==============================================
+             ArangoDB Benchmark
+==============================================
 
-Query 1 Time: 0.26239538192749023 seconds
-Query 2 Time: 0.26143646240234375 seconds
-Query 3 Time: 0.26133060455322266 seconds
+Connecting to ArangoDB...
+Connected Successfully!
 
-Benchmark completed
+Checking benchmark collections...
+benchmark_nodes: FOUND
+benchmark_relationships: FOUND
+
+Benchmark Nodes: 10000
+Benchmark Relationships: 121716
+
+Benchmark start node: 1
+
+[1/5] Measuring ingest speed...
+Ingest Speed: 2812.15 records/sec
+
+[2/5] Measuring 1-hop traversal...
+1-Hop Traversal:
+  P50: 302.965 ms
+  P95: 346.943 ms
+
+Measuring 2-hop traversal...
+2-Hop Traversal:
+  P50: 367.705 ms
+  P95: 448.922 ms
+
+Measuring 3-hop traversal...
+3-Hop Traversal:
+  P50: 353.045 ms
+  P95: 394.561 ms
+
+[3/5] Measuring point lookup...
+Point Lookup:
+  P50: 265.990 ms
+  P95: 269.714 ms
+
+[4/5] Measuring aggregation...
+Aggregation:
+  P50: 264.950 ms
+  P95: 310.128 ms
+
+[5/5] Measuring mixed read/write...
+Mixed Read/Write QPS: 3.53
+
+==============================================
+        ARANGODB BENCHMARK RESULTS
+==============================================
+
+Ingest Speed:
+  2812.15 records/sec
+
+1-Hop Traversal:
+  P50 = 302.965 ms
+  P95 = 346.943 ms
+
+2-Hop Traversal:
+  P50 = 367.705 ms
+  P95 = 448.922 ms
+
+3-Hop Traversal:
+  P50 = 353.045 ms
+  P95 = 394.561 ms
+
+Point Lookup:
+  P50 = 265.990 ms
+  P95 = 269.714 ms
+
+Aggregation:
+  P50 = 264.950 ms
+  P95 = 310.128 ms
+
+Mixed Read/Write:
+  QPS = 3.53
+
+==============================================
+ArangoDB Benchmark Completed
+==============================================

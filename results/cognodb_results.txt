@@ -1,7 +1,37 @@
-Cognodb Benchmark Results
+========================================
+       CognoDB Benchmark
+========================================
 
-Query 1 Time: 1.4602596759796143 seconds
-Query 2 Time: 0.55755615234375 seconds
-Query 3 Time: 0.44806742668151855 seconds
+Connecting to CognoDB...
+Connected Successfully!
 
-Benchmark completed
+Ingest Speed: 
+24505.84 records/sec
+
+Point Lookup: 
+P50=496.108 ms 
+P95=529.687 ms
+
+1-Hop Traversal: 
+P50=517.308 ms
+ P95=587.322 ms
+
+2-Hop Traversal: 
+P50=505.057 ms 
+P95=588.847 ms
+
+3-Hop Traversal:
+ P50=515.289 ms 
+ P95=662.882 ms
+
+Aggregation: 
+P50=511.374 ms
+ P95=601.045 ms
+
+Mixed Read/Write:
+ 2.52 QPS
+
+========================================
+      CognoDB Benchmark Complete
+ ========================================
+

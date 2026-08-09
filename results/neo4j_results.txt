@@ -1,0 +1,33 @@
+==============================================
+          NEO4J BENCHMARK RESULTS
+==============================================
+
+Ingest Speed:
+  77411.54 records/sec
+
+1-Hop Traversal:
+  P50 = 63.056 ms
+  P95 = 72.551 ms
+
+2-Hop Traversal:
+  P50 = 59.886 ms
+  P95 = 66.763 ms
+
+3-Hop Traversal:
+  P50 = 61.924 ms
+  P95 = 77.044 ms
+
+Point Lookup:
+  P50 = 56.772 ms
+  P95 = 61.217 ms
+
+Aggregation:
+  P50 = 64.048 ms
+  P95 = 70.976 ms
+
+Mixed Read/Write:
+  QPS = 16.10
+
+==============================================
+Neo4j Benchmark Completed
+==============================================

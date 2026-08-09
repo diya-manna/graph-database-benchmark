@@ -1,0 +1,18 @@
+========================================
+       FalkorDB Benchmark
+========================================
+
+Connecting to FalkorDB...
+Connected Successfully!
+
+Ingest Speed: 393606.26 records/sec
+Point Lookup: P50=24.059 ms P95=28.115 ms
+1-Hop Traversal: P50=24.407 ms P95=27.845 ms
+2-Hop Traversal: P50=25.210 ms P95=29.882 ms
+3-Hop Traversal: P50=24.710 ms P95=29.159 ms
+Aggregation: P50=28.135 ms P95=37.606 ms
+Mixed Read/Write: 42.34 QPS
+
+========================================
+      FalkorDB Benchmark Complete
+========================================
