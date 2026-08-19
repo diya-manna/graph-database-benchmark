@@ -1,285 +1,188 @@
-# Graph Database Benchmark
+Graph Database Benchmark
 
-## Performance Comparison of Neo4j, CognoDB, FalkorDB, Memgraph and ArangoDB
+A performance benchmarking project comparing five graph database systems using common graph workloads.
 
-A comprehensive graph database benchmarking project that compares the performance of five graph database systems using a common graph dataset and a consistent set of workloads.
+The databases evaluated in this project are:
 
-The project evaluates graph database performance across:
+* Neo4j
+* CognoDB
+* FalkorDB
+* Memgraph
+* ArangoDB
 
-- Data ingestion
-- 1-hop traversal
-- 2-hop traversal
-- 3-hop traversal
-- Point lookup
-- Aggregation
-- Mixed read/write workloads
+The benchmark evaluates database performance using ingestion, graph traversal, lookup, aggregation, and mixed read/write workloads.
 
-The benchmark uses latency percentiles such as P50 and P95 and throughput measurements such as records/sec and QPS.
+⸻
 
----
+1. Project Overview
 
-# 1. Project Overview
-
-Graph databases are designed to store and query highly connected data.
-
-Unlike traditional relational databases, graph databases represent information using:
-
-- Nodes
-- Relationships
-- Properties
-
-Graph databases are commonly used in applications such as:
-
-- Social networks
-- Recommendation systems
-- Fraud detection
-- Knowledge graphs
-- Network analysis
-- Supply-chain systems
-- Identity and access management
-- Dependency analysis
-
-Different graph databases can provide different performance characteristics depending on the workload.
-
-This project was created to perform a practical performance comparison of five graph database systems using a common benchmark methodology.
-
-The databases tested are:
-
-1. Neo4j
-2. CognoDB
-3. FalkorDB
-4. Memgraph
-5. ArangoDB
-
----
-
-# 2. Project Objective
-
-The main objective of this project is to measure and compare the performance of different graph databases using common graph workloads.
-
-The benchmark focuses on five major metrics:
-
-1. Ingest Speed
-2. 1/2/3-Hop Traversal
-3. Point Lookup
-4. Aggregation
-5. Mixed Read/Write
-
-The benchmark records latency using:
-
-- P50
-- P95
-
-and throughput using:
-
-- Records per second
-- Queries/operations per second
-
----
-
-# 3. Databases Tested
-
-## 3.1 Neo4j
-
-Neo4j is a native graph database that uses the Cypher query language.
-
-It is commonly used for:
-
-- Graph analytics
-- Knowledge graphs
-- Recommendation systems
-- Fraud detection
-- Network analysis
-
-Neo4j was tested using a cloud-hosted Neo4j database.
-
----
-
-## 3.2 CognoDB
-
-CognoDB is included as one of the graph database systems evaluated in this benchmark.
+This project provides a practical comparison of graph database performance using a common benchmark dataset and consistent workload categories.
 
 The benchmark measures:
 
-- Ingestion throughput
-- Point lookup latency
-- Graph traversal latency
-- Aggregation latency
-- Mixed read/write throughput
+* Data ingestion speed
+* 1-hop graph traversal
+* 2-hop graph traversal
+* 3-hop graph traversal
+* Point lookup
+* Aggregation
+* Mixed read/write operations
+* P50 latency
+* P95 latency
+* QPS
 
----
+The purpose of the project is to understand how different graph database systems perform under equivalent benchmark workloads.
 
-## 3.3 FalkorDB
+⸻
 
-FalkorDB is a graph database designed for high-performance graph workloads.
+2. Databases Evaluated
 
-The benchmark evaluates:
+<table>
+<tr>
+<th>Database</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Graph database designed for storing and querying connected data</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>Graph database evaluated as part of this benchmark</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>Graph database optimized for graph workloads</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>In-memory graph database</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>Multi-model database supporting graph workloads</td>
+</tr>
+</table>
 
-- Ingest speed
-- Point lookup
-- 1-hop traversal
-- 2-hop traversal
-- 3-hop traversal
-- Aggregation
-- Mixed read/write workload
+⸻
 
----
+3. Dataset
 
-## 3.4 Memgraph
+The benchmark dataset contains:
 
-Memgraph is a graph database designed for real-time graph processing.
+<table>
+<tr>
+<th>Dataset Component</th>
+<th>Count</th>
+</tr>
+<tr>
+<td>Nodes</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>121,716</td>
+</tr>
+</table>
 
-The benchmark evaluates the same general workload categories used for the other databases.
+The dataset is used to evaluate:
 
----
+* Graph traversal
+* Point lookup
+* Aggregation
+* Data ingestion
+* Mixed read/write workloads
 
-## 3.5 ArangoDB
+Dataset Files
 
-ArangoDB is a multi-model database that supports graph workloads.
+The benchmark data is stored in the data directory.
 
-For this benchmark, ArangoDB is used with:
+* benchmark_nodes.csv
+* benchmark_relationships.csv
 
-- Node/document collections
-- Edge collections
-- AQL graph traversal
+⸻
 
-The benchmark dataset loaded into ArangoDB contains:
+4. Dataset Preparation
 
-- 10,000 nodes
-- 121,716 relationships
+The dataset preparation process follows this workflow:
 
----
+Original Dataset → Dataset Conversion → Benchmark Dataset → Database Loaders → Graph Databases
 
-# 4. Dataset
+The benchmark dataset contains two main files:
 
-The project uses a graph dataset containing nodes and relationships.
+* Benchmark Nodes
+* Benchmark Relationships
 
-The original dataset was processed and converted into benchmark-compatible CSV files.
+The loader scripts convert the benchmark files into the appropriate storage structure for each database system.
 
-The main benchmark files are:
+⸻
 
-```text
-data/
-├── benchmark_nodes.csv
-└── benchmark_relationships.csv
+5. Project Structure
 
-The benchmark dataset used for ArangoDB contains:
+The project is organized into benchmark scripts, loader scripts, data files, results, and documentation.
 
-Nodes:         10,000
-Relationships: 121,716
+Benchmark
 
-The dataset is used to evaluate graph traversal, lookup, aggregation, ingestion and mixed workloads.
+* benchmark/.env.neo4j
+* benchmark/.env.cognodb
+* benchmark/.env.falkordb
+* benchmark/.env.memgraph
+* benchmark/.env.arangodb
+* benchmark/run_all.py
+* benchmark/test_neo4j.py
+* benchmark/test_cognodb.py
+* benchmark/test_falkordb.py
+* benchmark/test_memgraphdb.py
+* benchmark/test_arangodb.py
 
-5. Dataset Preparation
+Loader
 
-The dataset preparation process follows this general workflow:
+* loader/convert_dataset.py
+* loader/create_benchmark_dataset.py
+* loader/load_neo4j.py
+* loader/load_cognodb.py
+* loader/load_falkordb.py
+* loader/load_memgraphdb.py
+* loader/load_arangodb.py
 
-Original Dataset
-       |
-       v
-Dataset Conversion
-       |
-       v
-Benchmark Dataset
-       |
-       +----------------+
-       |                |
-       v                v
-Benchmark Nodes   Benchmark Relationships
-       |                |
-       +--------+-------+
-                |
-                v
-        Database Loaders
-                |
-                v
-       Graph Databases
+Data
 
-The loader scripts convert the benchmark files into the appropriate storage structure for each database.
+* data/benchmark_nodes.csv
+* data/benchmark_relationships.csv
 
-6. Project Structure
+Results
 
-The project is organized into benchmark scripts, loader scripts, data files, results and documentation.
+* results/neo4j_results.txt
+* results/cognodb_results.txt
+* results/falkordb_result.txt
+* results/memgraphdb_result.txt
+* results/arangodb_result.txt
+* results/benchmark_comparison.png
 
-graph-db-benchmark/
-│
-├── benchmark/
-│   │
-│   ├── .env.neo4j
-│   ├── .env.cognodb
-│   ├── .env.falkordb
-│   ├── .env.memgraph
-│   ├── .env.arangodb
-│   │
-│   ├── run_all.py
-│   │
-│   ├── test_neo4j.py
-│   ├── test_cognodb.py
-│   ├── test_falkordb.py
-│   ├── test_memgraphdb.py
-│   └── test_arangodb.py
-│
-├── loader/
-│   │
-│   ├── convert_dataset.py
-│   ├── create_benchmark_dataset.py
-│   ├── load_neo4j.py
-│   ├── load_cognodb.py
-│   ├── load_falkordb.py
-│   ├── load_memgraphdb.py
-│   └── load_arangodb.py
-│
-├── data/
-│   ├── benchmark_nodes.csv
-│   └── benchmark_relationships.csv
-│
-├── results/
-│   ├── neo4j_results.txt
-│   ├── cognodb_results.txt
-│   ├── falkordb_result.txt
-│   ├── memgraphdb_result.txt
-│   ├── arangodb_result.txt
-│   └── benchmark_comparison.png
-│
-├── BENCHMARK_REPORT.md/
-│   └── report.md
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
-7. Benchmark Methodology
+Documentation
 
-The benchmark follows a consistent execution process.
+* BENCHMARK_REPORT.md
+* BENCHMARK_REPORT/report.md
+* README.md
 
-Connect to Database
-        |
-        v
-Verify Connection
-        |
-        v
-Prepare / Load Benchmark Dataset
-        |
-        v
-Select Benchmark Node
-        |
-        v
-Warm-up Operations
-        |
-        v
-Measured Operations
-        |
-        v
-Calculate P50 / P95 / QPS
-        |
-        v
-Save Results
-        |
-        v
-Compare Databases
+Other Files
+
+* requirements.txt
+* .gitignore
+
+⸻
+
+6. Benchmark Methodology
+
+The benchmark follows a consistent execution process:
+
+Connect to Database → Verify Connection → Prepare / Load Benchmark Dataset → Select Benchmark Node → Warm-up Operations → Measured Operations → Calculate P50 / P95 / QPS → Save Results → Compare Databases
 
 The same general workload categories are executed against all five database systems.
 
-8. Metric 1 - Ingest Speed
+⸻
+
+7. Metric 1 - Ingest Speed
 
 Ingest speed measures how quickly records can be inserted into the database.
 
@@ -293,67 +196,62 @@ Ingest Speed = Number of Records / Total Insertion Time
 
 A higher value means the database inserted more records per second.
 
-9. Metric 2 - 1-Hop Traversal
+⸻
+
+8. Metric 2 - 1-Hop Traversal
 
 A 1-hop traversal follows one relationship from a starting node.
 
 Conceptually:
 
-Node A
-  |
-  | relationship
-  v
-Node B
+Node A → Node B
 
 The benchmark measures the time required to perform the traversal.
 
 The results are reported using:
 
-P50
-P95
+* P50
+* P95
 
 Lower latency is better.
 
-10. Metric 3 - 2-Hop Traversal
+⸻
+
+9. Metric 3 - 2-Hop Traversal
 
 A 2-hop traversal follows two relationships.
 
-Node A
-  |
-  v
-Node B
-  |
-  v
-Node C
+Conceptually:
+
+Node A → Node B → Node C
 
 The benchmark measures the latency required to find nodes two relationships away from the starting node.
 
 Results are reported using:
 
-P50
-P95
-11. Metric 4 - 3-Hop Traversal
+* P50
+* P95
+
+⸻
+
+10. Metric 4 - 3-Hop Traversal
 
 A 3-hop traversal follows three relationships.
 
-Node A
-  |
-  v
-Node B
-  |
-  v
-Node C
-  |
-  v
-Node D
+Conceptually:
+
+Node A → Node B → Node C → Node D
 
 This workload is useful for measuring how traversal latency behaves as graph traversal depth increases.
 
 Results are reported using:
 
-P50
-P95
-12. Metric 5 - Point Lookup
+* P50
+* P95
+
+⸻
+
+11. Metric 5 - Point Lookup
 
 Point lookup measures how quickly a specific node can be retrieved.
 
@@ -363,42 +261,40 @@ Find node where benchmark_id = X
 
 The benchmark measures:
 
-P50
-P95
+* P50
+* P95
 
 Lower latency indicates better lookup performance.
 
-13. Metric 6 - Aggregation
+⸻
+
+12. Metric 6 - Aggregation
 
 The aggregation benchmark performs calculations over graph nodes.
 
 The workload includes operations such as:
 
-COUNT
-AVG
-MIN
-MAX
+* COUNT
+* AVG
+* MIN
+* MAX
 
 The benchmark measures:
 
-P50
-P95
+* P50
+* P95
 
 Lower latency indicates better aggregation performance.
 
-14. Metric 7 - Mixed Read/Write
+⸻
+
+13. Metric 7 - Mixed Read/Write
 
 The mixed workload combines read and write operations.
 
 Conceptually:
 
-READ
-WRITE
-READ
-WRITE
-READ
-WRITE
-...
+READ → WRITE → READ → WRITE → READ → WRITE
 
 The benchmark measures throughput using:
 
@@ -412,7 +308,9 @@ QPS = Total Operations / Total Execution Time
 
 Higher QPS is better.
 
-15. P50 Latency
+⸻
+
+14. P50 Latency
 
 P50 is the median latency.
 
@@ -420,13 +318,15 @@ For example:
 
 P50 = 25 ms
 
-means approximately half of the measured operations completed within 25 milliseconds.
+This means approximately half of the measured operations completed within 25 milliseconds.
 
 P50 represents typical performance.
 
 Lower P50 is better.
 
-16. P95 Latency
+⸻
+
+15. P95 Latency
 
 P95 represents the 95th percentile latency.
 
@@ -434,185 +334,551 @@ For example:
 
 P95 = 35 ms
 
-means approximately 95% of the measured operations completed within 35 milliseconds.
+This means approximately 95% of the measured operations completed within 35 milliseconds.
 
 P95 is useful for understanding tail latency and slower executions.
 
 Lower P95 is better.
 
-17. Benchmark Configuration
+⸻
 
-The benchmark scripts use warm-up and measured runs.
+16. Benchmark Configuration
 
-Typical configuration:
-
-Warm-up Runs: 5
-Measured Runs: 30
+<table>
+<tr>
+<th>Configuration</th>
+<th>Value</th>
+</tr>
+<tr>
+<td>Warm-up Runs</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Measured Runs</td>
+<td>30</td>
+</tr>
+</table>
 
 Warm-up executions are performed before collecting the measured results.
 
 This reduces the influence of initial query and connection overhead.
 
-18. Final Benchmark Results
+⸻
 
-The following results were collected from the completed benchmark runs.
+17. Final Benchmark Results
 
-19. Ingest Speed Results
-Database	Ingest Speed
-Neo4j	77,411.54 records/sec
-CognoDB	24,505.84 records/sec
-FalkorDB	393,606.26 records/sec
-Memgraph	47,794.16 records/sec
-ArangoDB	2,812.15 records/sec
+17.1 Ingest Speed Results
 
-FalkorDB achieved the highest measured ingest speed.
+<table>
+<tr>
+<th>Database</th>
+<th>Ingest Speed</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>77,411.54 records/sec</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>24,505.84 records/sec</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>393,606.26 records/sec</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>47,794.16 records/sec</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>2,812.15 records/sec</td>
+</tr>
+</table>
 
-FalkorDB = 393,606.26 records/sec
+FalkorDB achieved the highest measured ingest speed at 393,606.26 records/sec.
 
 Neo4j was the second highest among the collected results.
 
-20. 1-Hop Traversal Results
+⸻
+
+17.2 1-Hop Traversal Results
+
 P50
-Database	P50
-Neo4j	63.056 ms
-CognoDB	517.308 ms
-FalkorDB	24.407 ms
-Memgraph	148.798 ms
-ArangoDB	302.965 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P50</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>63.056 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>517.308 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>24.407 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>148.798 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>302.965 ms</td>
+</tr>
+</table>
+
 P95
-Database	P95
-Neo4j	72.551 ms
-CognoDB	587.322 ms
-FalkorDB	27.845 ms
-Memgraph	169.955 ms
-ArangoDB	346.943 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P95</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>72.551 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>587.322 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>27.845 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>169.955 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>346.943 ms</td>
+</tr>
+</table>
 
 FalkorDB recorded the lowest measured 1-hop traversal latency.
 
-21. 2-Hop Traversal Results
-P50
-Database	P50
-Neo4j	59.886 ms
-CognoDB	505.057 ms
-FalkorDB	25.210 ms
-Memgraph	149.930 ms
-ArangoDB	367.705 ms
-P95
-Database	P95
-Neo4j	66.763 ms
-CognoDB	588.847 ms
-FalkorDB	29.882 ms
-Memgraph	156.866 ms
-ArangoDB	448.922 ms
+⸻
 
-FalkorDB again recorded the lowest measured latency.
+17.3 2-Hop Traversal Results
 
-22. 3-Hop Traversal Results
 P50
-Database	P50
-Neo4j	61.924 ms
-CognoDB	515.289 ms
-FalkorDB	24.710 ms
-Memgraph	150.446 ms
-ArangoDB	353.045 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P50</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>59.886 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>505.057 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>25.210 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>149.930 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>367.705 ms</td>
+</tr>
+</table>
+
 P95
-Database	P95
-Neo4j	77.044 ms
-CognoDB	662.882 ms
-FalkorDB	29.159 ms
-Memgraph	174.274 ms
-ArangoDB	394.561 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P95</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>66.763 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>588.847 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>29.882 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>156.866 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>448.922 ms</td>
+</tr>
+</table>
+
+FalkorDB recorded the lowest measured 2-hop traversal latency.
+
+⸻
+
+17.4 3-Hop Traversal Results
+
+P50
+
+<table>
+<tr>
+<th>Database</th>
+<th>P50</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>61.924 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>515.289 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>24.710 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>150.446 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>353.045 ms</td>
+</tr>
+</table>
+
+P95
+
+<table>
+<tr>
+<th>Database</th>
+<th>P95</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>77.044 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>662.882 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>29.159 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>174.274 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>394.561 ms</td>
+</tr>
+</table>
 
 FalkorDB recorded the lowest measured 3-hop traversal latency.
 
-23. Point Lookup Results
+⸻
+
+17.5 Point Lookup Results
+
 P50
-Database	P50
-Neo4j	56.772 ms
-CognoDB	496.108 ms
-FalkorDB	24.059 ms
-Memgraph	148.635 ms
-ArangoDB	265.990 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P50</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>56.772 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>496.108 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>24.059 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>148.635 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>265.990 ms</td>
+</tr>
+</table>
+
 P95
-Database	P95
-Neo4j	61.217 ms
-CognoDB	529.687 ms
-FalkorDB	28.115 ms
-Memgraph	180.061 ms
-ArangoDB	269.714 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P95</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>61.217 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>529.687 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>28.115 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>180.061 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>269.714 ms</td>
+</tr>
+</table>
 
 FalkorDB recorded the lowest measured point lookup latency.
 
-24. Aggregation Results
+⸻
+
+17.6 Aggregation Results
+
 P50
-Database	P50
-Neo4j	64.048 ms
-CognoDB	511.374 ms
-FalkorDB	28.135 ms
-Memgraph	156.847 ms
-ArangoDB	264.950 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P50</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>64.048 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>511.374 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>28.135 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>156.847 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>264.950 ms</td>
+</tr>
+</table>
+
 P95
-Database	P95
-Neo4j	70.976 ms
-CognoDB	601.045 ms
-FalkorDB	37.606 ms
-Memgraph	183.103 ms
-ArangoDB	310.128 ms
+
+<table>
+<tr>
+<th>Database</th>
+<th>P95</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>70.976 ms</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>601.045 ms</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>37.606 ms</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>183.103 ms</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>310.128 ms</td>
+</tr>
+</table>
 
 FalkorDB recorded the lowest measured aggregation latency.
 
-25. Mixed Read/Write Results
-Database	QPS
-Neo4j	16.10
-CognoDB	2.52
-FalkorDB	42.34
-Memgraph	6.74
-ArangoDB	3.53
+⸻
 
-FalkorDB achieved the highest measured mixed read/write throughput.
+17.7 Mixed Read/Write Results
 
-26. Overall Benchmark Comparison
+<table>
+<tr>
+<th>Database</th>
+<th>QPS</th>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>16.10</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>2.52</td>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>42.34</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>6.74</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>3.53</td>
+</tr>
+</table>
+
+FalkorDB achieved the highest measured mixed read/write throughput at 42.34 QPS.
+
+⸻
+
+18. Overall Benchmark Comparison
 
 The collected results show the following observed performance ranking:
 
-1. FalkorDB
-2. Neo4j
-3. Memgraph
-4. ArangoDB
-5. CognoDB
+<table>
+<tr>
+<th>Rank</th>
+<th>Database</th>
+</tr>
+<tr>
+<td>1</td>
+<td>FalkorDB</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Neo4j</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Memgraph</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ArangoDB</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CognoDB</td>
+</tr>
+</table>
 
-This ranking is based specifically on the workloads, dataset and benchmark environment used in this project.
+This ranking is based specifically on the workloads, dataset, and benchmark environment used in this project.
 
 It should not be interpreted as a universal ranking of the database systems.
 
-27. Performance Leaders
-Metric	Best Database	Result
-Ingest Speed	FalkorDB	393,606.26 records/sec
-1-Hop P50	FalkorDB	24.407 ms
-1-Hop P95	FalkorDB	27.845 ms
-2-Hop P50	FalkorDB	25.210 ms
-2-Hop P95	FalkorDB	29.882 ms
-3-Hop P50	FalkorDB	24.710 ms
-3-Hop P95	FalkorDB	29.159 ms
-Point Lookup P50	FalkorDB	24.059 ms
-Point Lookup P95	FalkorDB	28.115 ms
-Aggregation P50	FalkorDB	28.135 ms
-Aggregation P95	FalkorDB	37.606 ms
-Mixed Read/Write	FalkorDB	42.34 QPS
-28. Performance Interpretation
+⸻
+
+19. Performance Leaders
+
+<table>
+<tr>
+<th>Metric</th>
+<th>Best Database</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>Ingest Speed</td>
+<td>FalkorDB</td>
+<td>393,606.26 records/sec</td>
+</tr>
+<tr>
+<td>1-Hop P50</td>
+<td>FalkorDB</td>
+<td>24.407 ms</td>
+</tr>
+<tr>
+<td>1-Hop P95</td>
+<td>FalkorDB</td>
+<td>27.845 ms</td>
+</tr>
+<tr>
+<td>2-Hop P50</td>
+<td>FalkorDB</td>
+<td>25.210 ms</td>
+</tr>
+<tr>
+<td>2-Hop P95</td>
+<td>FalkorDB</td>
+<td>29.882 ms</td>
+</tr>
+<tr>
+<td>3-Hop P50</td>
+<td>FalkorDB</td>
+<td>24.710 ms</td>
+</tr>
+<tr>
+<td>3-Hop P95</td>
+<td>FalkorDB</td>
+<td>29.159 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P50</td>
+<td>FalkorDB</td>
+<td>24.059 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P95</td>
+<td>FalkorDB</td>
+<td>28.115 ms</td>
+</tr>
+<tr>
+<td>Aggregation P50</td>
+<td>FalkorDB</td>
+<td>28.135 ms</td>
+</tr>
+<tr>
+<td>Aggregation P95</td>
+<td>FalkorDB</td>
+<td>37.606 ms</td>
+</tr>
+<tr>
+<td>Mixed Read/Write</td>
+<td>FalkorDB</td>
+<td>42.34 QPS</td>
+</tr>
+</table>
+
+⸻
+
+20. Performance Interpretation
+
 FalkorDB
 
 FalkorDB produced the strongest measured results in this benchmark.
 
 It achieved:
 
-Highest ingest throughput
-Lowest 1-hop traversal latency
-Lowest 2-hop traversal latency
-Lowest 3-hop traversal latency
-Lowest point lookup latency
-Lowest aggregation latency
-Highest mixed read/write QPS
+* Highest ingest throughput
+* Lowest 1-hop traversal latency
+* Lowest 2-hop traversal latency
+* Lowest 3-hop traversal latency
+* Lowest point lookup latency
+* Lowest aggregation latency
+* Highest mixed read/write QPS
 
 Its measured traversal latency remained relatively low as the traversal depth increased from one hop to three hops.
 
@@ -628,7 +894,7 @@ Its mixed read/write throughput was:
 
 16.10 QPS
 
-Neo4j also produced considerably lower latency than CognoDB, Memgraph and ArangoDB for most of the tested latency workloads.
+Neo4j also produced considerably lower latency than CognoDB, Memgraph, and ArangoDB for most of the tested latency workloads.
 
 Memgraph
 
@@ -648,7 +914,7 @@ Its mixed read/write throughput was:
 
 3.53 QPS
 
-Its traversal workloads also recorded higher latency than FalkorDB, Neo4j and Memgraph.
+Its traversal workloads also recorded higher latency than FalkorDB, Neo4j, and Memgraph.
 
 CognoDB
 
@@ -656,13 +922,16 @@ CognoDB recorded the highest latency among the collected benchmark results.
 
 For example, its 3-hop traversal produced:
 
-P50 = 515.289 ms
-P95 = 662.882 ms
+* P50 = 515.289 ms
+* P95 = 662.882 ms
 
 Its mixed read/write throughput was:
 
 2.52 QPS
-29. Result Visualization
+
+⸻
+
+21. Result Visualization
 
 The project includes benchmark result visualization.
 
@@ -672,16 +941,18 @@ results/benchmark_comparison.png
 
 Additional charts can be generated for:
 
-Ingest speed
-Traversal P50
-Traversal P95
-Point lookup
-Aggregation
-Mixed read/write QPS
+* Ingest speed
+* Traversal P50
+* Traversal P95
+* Point lookup
+* Aggregation
+* Mixed read/write QPS
 
 The visualization is generated using Python and Matplotlib.
 
-30. Chart Generation
+⸻
+
+22. Chart Generation
 
 The chart-generation script can be executed using:
 
@@ -689,71 +960,93 @@ python benchmark/create_chart.py
 
 The resulting chart is stored inside the results directory.
 
-31. Installation
+⸻
 
-Clone the repository:
+23. Installation
+
+Clone the Repository
 
 git clone https://github.com/diya-manna/graph-database-benchmark.git
 
-Navigate to the project:
+Navigate to the Project
 
 cd graph-database-benchmark
 
-Install the required Python packages:
+Install Required Python Packages
 
 pip install -r requirements.txt
-32. Database Configuration
+
+⸻
+
+24. Database Configuration
 
 Database connection details are stored in environment files.
 
 The project uses:
 
-benchmark/.env.neo4j
-benchmark/.env.cognodb
-benchmark/.env.falkordb
-benchmark/.env.memgraph
-benchmark/.env.arangodb
+* benchmark/.env.neo4j
+* benchmark/.env.cognodb
+* benchmark/.env.falkordb
+* benchmark/.env.memgraph
+* benchmark/.env.arangodb
 
 Example configuration:
 
-DATABASE_URI=...
-DATABASE_USERNAME=...
-DATABASE_PASSWORD=...
+* DATABASE_URI=...
+* DATABASE_USERNAME=...
+* DATABASE_PASSWORD=...
 
 The exact variable names depend on the database.
 
-33. Security
+⸻
+
+25. Security
 
 Database credentials must never be committed to GitHub.
 
 The following files should remain local:
 
-benchmark/.env.neo4j
-benchmark/.env.cognodb
-benchmark/.env.falkordb
-benchmark/.env.memgraph
-benchmark/.env.arangodb
+* benchmark/.env.neo4j
+* benchmark/.env.cognodb
+* benchmark/.env.falkordb
+* benchmark/.env.memgraph
+* benchmark/.env.arangodb
 
 The .gitignore file should contain rules such as:
 
-.env
-.env.*
-benchmark/.env.*
+* .env
+* .env.*
+* benchmark/.env.*
 
 If a password is accidentally pushed to a public repository, the password should be changed immediately.
 
-34. Running the Benchmarks
+⸻
+
+26. Running the Benchmarks
+
 Neo4j
+
 python benchmark/test_neo4j.py
+
 CognoDB
+
 python benchmark/test_cognodb.py
+
 FalkorDB
+
 python benchmark/test_falkordb.py
+
 Memgraph
+
 python benchmark/test_memgraphdb.py
+
 ArangoDB
+
 python benchmark/test_arangodb.py
-35. Running All Benchmarks
+
+⸻
+
+27. Running All Benchmarks
 
 If the combined benchmark runner is configured:
 
@@ -761,86 +1054,64 @@ python benchmark/run_all.py
 
 This can be used to execute the individual database benchmarks and collect their results.
 
-36. Result Files
+⸻
+
+28. Result Files
 
 The benchmark results are stored in the results directory.
 
-results/
-│
-├── neo4j_results.txt
-├── cognodb_results.txt
-├── falkordb_result.txt
-├── memgraphdb_result.txt
-├── arangodb_result.txt
-└── benchmark_comparison.png
+* results/neo4j_results.txt
+* results/cognodb_results.txt
+* results/falkordb_result.txt
+* results/memgraphdb_result.txt
+* results/arangodb_result.txt
+* results/benchmark_comparison.png
 
 These files contain the measured output produced by the benchmark scripts.
 
-37. Reproducibility
+⸻
+
+29. Reproducibility
 
 To reproduce the benchmark:
 
-Step 1
+1. Install Python and the required packages.
+2. Clone the repository.
+3. Configure database credentials locally.
+4. Prepare the benchmark dataset.
+5. Load the dataset into the databases.
+6. Verify that each database is accessible.
+7. Run each benchmark script.
+8. Collect the results.
+9. Generate comparison charts.
+10. Compare the performance metrics.
 
-Install Python and the required packages.
+⸻
 
-Step 2
-
-Clone the repository.
-
-Step 3
-
-Configure database credentials locally.
-
-Step 4
-
-Prepare the benchmark dataset.
-
-Step 5
-
-Load the dataset into the databases.
-
-Step 6
-
-Verify that each database is accessible.
-
-Step 7
-
-Run each benchmark script.
-
-Step 8
-
-Collect the results.
-
-Step 9
-
-Generate comparison charts.
-
-Step 10
-
-Compare the performance metrics.
-
-38. Important Benchmark Considerations
+30. Important Benchmark Considerations
 
 Benchmark results can be affected by:
 
-Cloud network latency
-Database server location
-CPU availability
-Memory availability
-Storage performance
-Database configuration
-Query optimization
-Index configuration
-Dataset structure
-Cache state
-Number of iterations
-Concurrent workloads
-Connection overhead
+* Cloud network latency
+* Database server location
+* CPU availability
+* Memory availability
+* Storage performance
+* Database configuration
+* Query optimization
+* Index configuration
+* Dataset structure
+* Cache state
+* Number of iterations
+* Concurrent workloads
+* Connection overhead
 
 Therefore, the results should be interpreted as measurements for this particular benchmark environment.
 
-39. Limitations
+⸻
+
+31. Limitations
+
 Different Database Architectures
 
 The databases use different internal architectures and query execution engines.
@@ -867,7 +1138,7 @@ Larger production datasets may produce different performance characteristics.
 
 Configuration Differences
 
-Database configuration, instance size, memory, CPU and indexing can affect performance.
+Database configuration, instance size, memory, CPU, and indexing can affect performance.
 
 Workload Coverage
 
@@ -875,321 +1146,377 @@ The benchmark focuses on five major workload categories.
 
 It does not represent every possible production graph workload.
 
-40. Future Improvements
+⸻
+
+32. Future Improvements
 
 Future versions of the project could include:
 
-Larger datasets
-Multiple dataset sizes
-100K+ node benchmarks
-Million-node benchmarks
-Concurrent client testing
-Higher transaction volumes
-Read-heavy workloads
-Write-heavy workloads
-CPU utilization monitoring
-Memory utilization monitoring
-Network utilization monitoring
-Storage utilization monitoring
-Cold-cache testing
-Warm-cache testing
-Index comparison
-Transaction throughput
-Query complexity comparison
-Parallel workload testing
-Automated benchmark reports
-Automated chart generation
-Docker-based environments
-CI/CD benchmark execution
-41. Possible Applications
+* Larger datasets
+* Multiple dataset sizes
+* 100K+ node benchmarks
+* Million-node benchmarks
+* Concurrent client testing
+* Higher transaction volumes
+* Read-heavy workloads
+* Write-heavy workloads
+* CPU utilization monitoring
+* Memory utilization monitoring
+* Network utilization monitoring
+* Storage utilization monitoring
+* Cold-cache testing
+* Warm-cache testing
+* Index comparison
+* Transaction throughput
+* Query complexity comparison
+* Parallel workload testing
+* Automated benchmark reports
+* Automated chart generation
+* Docker-based environments
+* CI/CD benchmark execution
 
-The benchmark methodology can be applied to several real-world graph workloads.
+⸻
+
+33. Possible Applications
 
 Social Network Analysis
 
 Example graph:
 
-User
- |
- +---- Friend
- |
- +---- Follower
- |
- +---- Group
+User → Friend → Follower → Group
 
 Useful operations include:
 
-Friends
-Friends of friends
-Network expansion
-Community discovery
+* Friends
+* Friends of friends
+* Network expansion
+* Community discovery
+
 Recommendation Systems
 
-Example:
+Example graph:
 
-User
- |
- +---- Product
- |
- +---- Category
- |
- +---- Purchase
- |
- +---- Rating
+User → Product → Category → Purchase → Rating
 
 Graph traversal can be used to identify related products and users.
 
 Fraud Detection
 
-Example:
+Example graph:
 
-User
- |
- +---- Account
-       |
-       +---- Transaction
-       |
-       +---- Device
-       |
-       +---- Location
+User → Account → Transaction → Device → Location
 
 Multi-hop graph traversal can help identify suspicious relationships.
 
 Knowledge Graphs
 
-Example:
+Example graph:
 
-Person
- |
- +---- Organization
- |
- +---- Location
- |
- +---- Document
- |
- +---- Topic
+Person → Organization → Location → Document → Topic
 
 Graph databases can efficiently represent relationships between entities.
 
-42. Skills Demonstrated
+⸻
+
+34. Skills Demonstrated
 
 This project demonstrates practical skills in:
 
-Python
-Graph databases
-Database benchmarking
-Database connectivity
-Query execution
-Performance measurement
-P50/P95 latency analysis
-Throughput measurement
-QPS measurement
-Graph traversal
-Data ingestion
-CSV processing
-Data transformation
-Environment configuration
-Matplotlib
-Data visualization
-Git
-GitHub
-Technical documentation
-43. Project Learning Outcomes
+* Python
+* Graph databases
+* Database benchmarking
+* Database connectivity
+* Query execution
+* Performance measurement
+* P50/P95 latency analysis
+* Throughput measurement
+* QPS measurement
+* Graph traversal
+* Data ingestion
+* CSV processing
+* Data transformation
+* Environment configuration
+* Matplotlib
+* Data visualization
+* Git
+* GitHub
+* Technical documentation
 
-Through this project, the following concepts were explored:
+⸻
+
+35. Project Learning Outcomes
 
 Graph Database Concepts
-Nodes
-Relationships
-Properties
-Graph traversal
-Multi-hop traversal
+
+* Nodes
+* Relationships
+* Properties
+* Graph traversal
+* Multi-hop traversal
+
 Performance Engineering
-Latency
-Throughput
-P50
-P95
-QPS
-Warm-up runs
-Benchmark iterations
+
+* Latency
+* Throughput
+* P50
+* P95
+* QPS
+* Warm-up runs
+* Benchmark iterations
+
 Database Engineering
-Database connections
-Dataset loading
-Query execution
-Collection management
-Graph traversal queries
-Aggregation queries
+
+* Database connections
+* Dataset loading
+* Query execution
+* Collection management
+* Graph traversal queries
+* Aggregation queries
+
 Software Engineering
-Python scripting
-Modular benchmark scripts
-Environment variables
-Error handling
-Result collection
-Git version control
-GitHub repository management
-44. Overall Benchmark Conclusion
+
+* Python scripting
+* Modular benchmark scripts
+* Environment variables
+* Error handling
+* Result collection
+* Git version control
+* GitHub repository management
+
+⸻
+
+36. Overall Benchmark Conclusion
 
 The completed benchmark provides a practical comparison of five graph database systems using common graph workloads.
 
 Based on the collected measurements, FalkorDB achieved the strongest observed performance across the benchmark.
 
-It recorded:
+FalkorDB Results
 
-Ingest Speed:
-393,606.26 records/sec
+<table>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>Ingest Speed</td>
+<td>393,606.26 records/sec</td>
+</tr>
+<tr>
+<td>1-Hop P50</td>
+<td>24.407 ms</td>
+</tr>
+<tr>
+<td>1-Hop P95</td>
+<td>27.845 ms</td>
+</tr>
+<tr>
+<td>2-Hop P50</td>
+<td>25.210 ms</td>
+</tr>
+<tr>
+<td>2-Hop P95</td>
+<td>29.882 ms</td>
+</tr>
+<tr>
+<td>3-Hop P50</td>
+<td>24.710 ms</td>
+</tr>
+<tr>
+<td>3-Hop P95</td>
+<td>29.159 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P50</td>
+<td>24.059 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P95</td>
+<td>28.115 ms</td>
+</tr>
+<tr>
+<td>Aggregation P50</td>
+<td>28.135 ms</td>
+</tr>
+<tr>
+<td>Aggregation P95</td>
+<td>37.606 ms</td>
+</tr>
+<tr>
+<td>Mixed Read/Write</td>
+<td>42.34 QPS</td>
+</tr>
+</table>
 
-1-Hop Traversal:
-P50 = 24.407 ms
-P95 = 27.845 ms
+Neo4j Results
 
-2-Hop Traversal:
-P50 = 25.210 ms
-P95 = 29.882 ms
-
-3-Hop Traversal:
-P50 = 24.710 ms
-P95 = 29.159 ms
-
-Point Lookup:
-P50 = 24.059 ms
-P95 = 28.115 ms
-
-Aggregation:
-P50 = 28.135 ms
-P95 = 37.606 ms
-
-Mixed Read/Write:
-42.34 QPS
-
-Neo4j produced the next strongest observed performance:
-
-Ingest Speed:
-77,411.54 records/sec
-
-1-Hop Traversal:
-P50 = 63.056 ms
-P95 = 72.551 ms
-
-2-Hop Traversal:
-P50 = 59.886 ms
-P95 = 66.763 ms
-
-3-Hop Traversal:
-P50 = 61.924 ms
-P95 = 77.044 ms
-
-Point Lookup:
-P50 = 56.772 ms
-P95 = 61.217 ms
-
-Aggregation:
-P50 = 64.048 ms
-P95 = 70.976 ms
-
-Mixed Read/Write:
-16.10 QPS
+<table>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>Ingest Speed</td>
+<td>77,411.54 records/sec</td>
+</tr>
+<tr>
+<td>1-Hop P50</td>
+<td>63.056 ms</td>
+</tr>
+<tr>
+<td>1-Hop P95</td>
+<td>72.551 ms</td>
+</tr>
+<tr>
+<td>2-Hop P50</td>
+<td>59.886 ms</td>
+</tr>
+<tr>
+<td>2-Hop P95</td>
+<td>66.763 ms</td>
+</tr>
+<tr>
+<td>3-Hop P50</td>
+<td>61.924 ms</td>
+</tr>
+<tr>
+<td>3-Hop P95</td>
+<td>77.044 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P50</td>
+<td>56.772 ms</td>
+</tr>
+<tr>
+<td>Point Lookup P95</td>
+<td>61.217 ms</td>
+</tr>
+<tr>
+<td>Aggregation P50</td>
+<td>64.048 ms</td>
+</tr>
+<tr>
+<td>Aggregation P95</td>
+<td>70.976 ms</td>
+</tr>
+<tr>
+<td>Mixed Read/Write</td>
+<td>16.10 QPS</td>
+</tr>
+</table>
 
 The results demonstrate that graph database performance can vary significantly depending on the workload and database system.
 
-45. Final Performance Summary
-Database     Overall Observed Performance
------------------------------------------
-FalkorDB     1st
-Neo4j        2nd
-Memgraph     3rd
-ArangoDB     4th
-CognoDB      5th
+⸻
+
+37. Final Performance Summary
+
+<table>
+<tr>
+<th>Database</th>
+<th>Overall Observed Performance</th>
+</tr>
+<tr>
+<td>FalkorDB</td>
+<td>1st</td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>2nd</td>
+</tr>
+<tr>
+<td>Memgraph</td>
+<td>3rd</td>
+</tr>
+<tr>
+<td>ArangoDB</td>
+<td>4th</td>
+</tr>
+<tr>
+<td>CognoDB</td>
+<td>5th</td>
+</tr>
+</table>
 
 This ranking is based only on the benchmark environment and collected workloads.
 
-46. Project Status
+⸻
+
+38. Project Status
 
 The project is completed.
 
-Completed components:
+Completed Components
 
-[x] Dataset preparation
-[x] Dataset conversion
-[x] Benchmark dataset creation
-[x] Neo4j connection
-[x] CognoDB connection
-[x] FalkorDB connection
-[x] Memgraph connection
-[x] ArangoDB connection
+* Dataset preparation
+* Dataset conversion
+* Benchmark dataset creation
+* Neo4j connection
+* CognoDB connection
+* FalkorDB connection
+* Memgraph connection
+* ArangoDB connection
+* Database loading
+* Ingest speed benchmark
+* 1-hop traversal benchmark
+* 2-hop traversal benchmark
+* 3-hop traversal benchmark
+* Point lookup benchmark
+* Aggregation benchmark
+* Mixed read/write benchmark
+* P50 latency measurement
+* P95 latency measurement
+* QPS measurement
+* Benchmark result collection
+* Result comparison
+* Benchmark visualization
+* Benchmark report
+* README documentation
+* GitHub repository
 
-[x] Database loading
-[x] Ingest speed benchmark
+⸻
 
-[x] 1-hop traversal benchmark
-[x] 2-hop traversal benchmark
-[x] 3-hop traversal benchmark
-
-[x] Point lookup benchmark
-[x] Aggregation benchmark
-[x] Mixed read/write benchmark
-
-[x] P50 latency measurement
-[x] P95 latency measurement
-[x] QPS measurement
-
-[x] Benchmark result collection
-[x] Result comparison
-[x] Benchmark visualization
-[x] Benchmark report
-[x] README documentation
-[x] GitHub repository
-47. Repository
+39. Repository
 
 GitHub Repository:
 
 https://github.com/diya-manna/graph-database-benchmark
 
-48. Author
+⸻
+
+40. Author
 
 Graph Database Benchmark Project
 
 Built using Python and multiple graph database technologies.
 
-49. Conclusion
+⸻
+
+41. Conclusion
 
 This project demonstrates a complete workflow for benchmarking graph database systems.
 
 The workflow includes:
 
-Dataset
-   |
-   v
-Data Preparation
-   |
-   v
-Database Loading
-   |
-   v
-Benchmark Execution
-   |
-   +---- Ingest Speed
-   |
-   +---- 1-Hop Traversal
-   |
-   +---- 2-Hop Traversal
-   |
-   +---- 3-Hop Traversal
-   |
-   +---- Point Lookup
-   |
-   +---- Aggregation
-   |
-   +---- Mixed Read/Write
-   |
-   v
-P50 / P95 / QPS
-   |
-   v
-Performance Comparison
-   |
-   v
-Charts + Report
+Dataset → Data Preparation → Database Loading → Benchmark Execution → Performance Metrics → Comparison → Charts → Report
 
-The benchmark provides a practical foundation for comparing graph database performance and can be extended in the future with larger datasets, concurrency testing, resource monitoring and automated benchmark pipelines.
+The benchmark evaluates:
 
+* Ingest Speed
+* 1-Hop Traversal
+* 2-Hop Traversal
+* 3-Hop Traversal
+* Point Lookup
+* Aggregation
+* Mixed Read/Write
 
+The measured results are analyzed using:
+
+* P50 latency
+* P95 latency
+* QPS
+* Records per second
+
+Based on the collected benchmark results, FalkorDB achieved the strongest observed performance across the tested workloads.
+
+The project provides a practical foundation for comparing graph database performance and can be extended in the future with larger datasets, concurrency testing, resource monitoring, and automated benchmark pipelines.
